@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base - SmartCare{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Knowledge Base</h3>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+    <h5>Add Company Information</h5>
+    <form method="post" action="{{ url_for('admin.kb_add') }}" class="row g-2">
+        <div class="col-md-4"><input name="title" class="form-control" placeholder="Title" required></div>
+        <div class="col-md-6"><input name="content" class="form-control" placeholder="Content" required></div>
+        <div class="col-md-2"><input name="category" class="form-control" placeholder="Category"></div>
+        <div class="col-12"><button class="btn btn-primary btn-sm">Add</button></div>
+    </form>
+</div></div>
+
+<table class="table table-striped align-middle">
+    <thead><tr><th>#</th><th>Title</th><th>Content</th><th>Category</th><th>Updated</th><th></th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+    <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.title }}</td>
+        <td>{{ e.content }}</td>
+        <td>{{ e.category }}</td>
+        <td class="text-muted small">{{ e.updated_at }}</td>
+        <td class="text-nowrap">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit{{ e.id }}">Edit</button>
+            <form method="post" action="{{ url_for('admin.kb_delete', entry_id=e.id) }}" class="d-inline"
+                  onsubmit="return confirm('Delete this entry?')">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    <div class="modal fade" id="edit{{ e.id }}" tabindex="-1">
+      <div class="modal-dialog"><div class="modal-content"><div class="modal-body">
+        <form method="post" action="{{ url_for('admin.kb_edit', entry_id=e.id) }}">
+            <input name="title" class="form-control mb-2" value="{{ e.title }}" required>
+            <textarea name="content" class="form-control mb-2" rows="4" required>{{ e.content }}</textarea>
+            <input name="category" class="form-control" value="{{ e.category }}" placeholder="Category">
+            <button class="btn btn-primary mt-3">Save</button>
+        </form>
+      </div></div></div>
+    </div>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Support Dashboard - SmartCare{% endblock %}
+{% block content %}
+<h2 class="mb-4">Support Dashboard</h2>
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item ms-auto"><a class="nav-link" href="{{ url_for('admin.logout') }}">Logout</a></li>
+</ul>
+
+<h5>Open Escalations ({{ open_items|length }})</h5>
+{% for e in open_items %}
+<div class="card mb-3"><div class="card-body">
+    <p class="mb-1"><strong>Question:</strong> {{ e.question }}</p>
+    <p class="text-muted small mb-2">Session {{ e.session_id[:8] }}… · {{ e.created_at }}</p>
+    <form class="d-flex gap-2" onsubmit="return respondEscalation({{ e.id }}, this)">
+        <input name="response" class="form-control" placeholder="Type your response..." required>
+        <button class="btn btn-success">Resolve</button>
+    </form>
+</div></div>
+{% else %}
+<p class="text-muted">No open escalations.</p>
+{% endfor %}
+
+<h5 class="mt-4">Recently Resolved</h5>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Question</th><th>Response</th><th>Resolved By</th><th>Time</th></tr></thead>
+    <tbody>
+    {% for e in resolved_items %}
+        <tr><td>{{ e.question[:60] }}{% if e.question|length > 60 %}…{% endif %}</td>
+            <td>{{ e.staff_response[:60] }}{% if e.staff_response|length > 60 %}…{% endif %}</td>
+            <td>{{ e.resolved_by }}</td><td>{{ e.resolved_at }}</td></tr>
+    {% else %}
+        <tr><td colspan="4" class="text-muted">None yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+{% block scripts %}
+<script>
+async function respondEscalation(id, form) {
+    const response = form.response.value;
+    const res = await fetch(`/support/escalations/${id}/respond`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({response})
+    });
+    if (res.ok) location.reload();
+    else alert('Failed to submit response');
+    return false;
+}
+</script>
+{% endblock %}

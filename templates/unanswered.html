@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Unanswered - SmartCare{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Unanswered Questions</h3>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Customer Question</th><th>Bot Response</th><th>Session</th><th>Time</th></tr></thead>
+    <tbody>
+    {% for i in items %}
+        <tr>
+            <td>{{ i.question }}</td>
+            <td class="text-muted">{{ i.bot_answer[:80] }}{% if i.bot_answer|length > 80 %}…{% endif %}</td>
+            <td class="text-muted small">{{ i.session_id[:8] }}…</td>
+            <td>{{ i.created_at }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" class="text-muted">No unanswered questions.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
