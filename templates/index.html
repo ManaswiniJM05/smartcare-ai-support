@@ -1,35 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 text-center">
-        <h1 class="display-5 fw-bold text-primary">Welcome to SmartCare</h1>
-        <p class="lead mt-3">
-            Get instant answers to your questions about our services, orders,
-            refunds, and policies — powered by our AI support assistant.
-        </p>
-        <div class="card mt-4">
-            <div class="card-body">
-                <h5 class="card-title">How can we help?</h5>
-                <p class="card-text text-muted">
-                    Ask about services, working hours, cancellations, refunds,
-                    order tracking, or anything else.
-                </p>
-                <a href="{{ url_for('customer.chat') }}" class="btn btn-primary btn-lg">
-                    Start Chatting
-                </a>
-            </div>
-        </div>
-        <div class="row mt-4">
-            <div class="col-md-4"><div class="card h-100"><div class="card-body">
-                <h6>Instant Answers</h6><p class="text-muted small">Get replies to common questions in seconds.</p>
-            </div></div></div>
-            <div class="col-md-4"><div class="card h-100"><div class="card-body">
-                <h6>Human Support</h6><p class="text-muted small">Escalate to our team whenever you need a person.</p>
-            </div></div></div>
-            <div class="col-md-4"><div class="card h-100"><div class="card-body">
-                <h6>Always Available</h6><p class="text-muted small">Chat any time — our assistant never sleeps.</p>
-            </div></div></div>
-        </div>
+<div class="hero text-center mb-5">
+    <h1 class="display-4">👋 Welcome to SmartCare</h1>
+    <p class="lead mt-3 mb-4">
+        Your AI-powered support assistant is here to help — instantly!<br>
+        Ask about services, orders, refunds, or anything else. 💬
+    </p>
+    <a href="{{ url_for('customer.chat') }}" class="btn btn-light btn-lg fw-bold text-primary px-5">
+        🚀 Start Chatting Now
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card feature-card h-100"><div class="card-body text-center p-4">
+            <div class="icon mx-auto mb-3">⚡</div>
+            <h5 class="fw-bold">Instant Answers</h5>
+            <p class="text-muted small mb-0">Get replies to common questions in seconds, 24/7.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100"><div class="card-body text-center p-4">
+            <div class="icon mx-auto mb-3">🙋</div>
+            <h5 class="fw-bold">Human Support</h5>
+            <p class="text-muted small mb-0">Escalate to our friendly team whenever you need a person.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card h-100"><div class="card-body text-center p-4">
+            <div class="icon mx-auto mb-3">🌙</div>
+            <h5 class="fw-bold">Always Available</h5>
+            <p class="text-muted small mb-0">Our assistant never sleeps — chat any time, day or night.</p>
+        </div></div>
     </div>
 </div>
+
+<div class="card"><div class="card-body p-4">
+    <h5 class="fw-bold mb-3">💡 Try asking</h5>
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge rounded-pill text-bg-primary">🕐 What are your working hours?</span>
+        <span class="badge rounded-pill text-bg-success">💸 How can I request a refund?</span>
+        <span class="badge rounded-pill text-bg-info text-dark">📦 How do I track my order?</span>
+        <span class="badge rounded-pill text-bg-warning text-dark">❌ How can I cancel my order?</span>
+        <span class="badge rounded-pill text-bg-secondary">📞 How can I contact support?</span>
+    </div>
+</div></div>
 {% endblock %}

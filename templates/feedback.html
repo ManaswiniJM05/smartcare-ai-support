@@ -2,22 +2,24 @@
 {% block title %}Feedback - SmartCare{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Customer Feedback</h3>
-    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+    <h3 class="fw-bold mb-0">⭐ Customer Feedback</h3>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">⬅️ Back</a>
 </div>
-<table class="table table-striped">
-    <thead><tr><th>Rating</th><th>Question</th><th>Comment</th><th>Time</th></tr></thead>
+<div class="card"><div class="card-body p-0">
+<table class="table table-striped mb-0">
+    <thead><tr><th>Rating</th><th>❓ Question</th><th>💬 Comment</th><th>🕐 Time</th></tr></thead>
     <tbody>
     {% for f in feedback %}
         <tr>
-            <td>{% if f.rating == 1 %}<span class="text-success">👍 Helpful</span>{% else %}<span class="text-danger">👎 Not helpful</span>{% endif %}</td>
+            <td>{% if f.rating == 1 %}<span class="badge text-bg-success">👍 Helpful</span>{% else %}<span class="badge text-bg-danger">👎 Not helpful</span>{% endif %}</td>
             <td>{{ f.question[:80] }}{% if f.question|length > 80 %}…{% endif %}</td>
             <td>{{ f.comment or '—' }}</td>
             <td>{{ f.created_at }}</td>
         </tr>
     {% else %}
-        <tr><td colspan="4" class="text-muted">No feedback yet.</td></tr>
+        <tr><td colspan="4" class="text-center text-muted py-4">No feedback yet.</td></tr>
     {% endfor %}
     </tbody>
 </table>
+</div></div>
 {% endblock %}

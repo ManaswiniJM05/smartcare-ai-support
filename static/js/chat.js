@@ -12,7 +12,14 @@ function scrollToBottom() {
 
 function addMessage(role, content, messageId) {
     const div = document.createElement('div');
-    div.className = 'msg ' + (role === 'customer' ? 'msg-user' : 'msg-bot');
+    const cls = role === 'customer' ? 'msg-user' : (role === 'staff' ? 'msg-staff' : 'msg-bot');
+    div.className = 'msg ' + cls;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = role === 'customer' ? '👤' : (role === 'staff' ? '🧑‍💼' : '🤖');
+    div.appendChild(avatar);
+
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
     bubble.textContent = content;
@@ -23,10 +30,10 @@ function addMessage(role, content, messageId) {
         const fb = document.createElement('div');
         fb.className = 'feedback-btns';
         fb.innerHTML = `
-            <button type="button" data-rating="1" title="Helpful">👍</button>
-            <button type="button" data-rating="-1" title="Not helpful">👎</button>
-            <button type="button" id="escBtn" class="btn-escalate">Talk to human</button>`;
-        div.appendChild(fb);
+            <button type="button" data-rating="1" title="Helpful">👍 Helpful</button>
+            <button type="button" data-rating="-1" title="Not helpful">👎 Not helpful</button>
+            <button type="button" id="escBtn" class="btn-escalate">🙋 Talk to human</button>`;
+        bubble.appendChild(fb);
         fb.querySelectorAll('button[data-rating]').forEach(btn => {
             btn.addEventListener('click', () => sendFeedback(messageId, parseInt(btn.dataset.rating), fb));
         });

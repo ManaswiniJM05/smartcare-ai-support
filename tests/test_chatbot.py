@@ -69,3 +69,58 @@ def test_new_chat(client):
     client.post("/api/chat", json={"question": "hello there"})
     resp = client.post("/api/new_chat")
     assert resp.get_json()["ok"] is True
+
+
+# ---------- Shortcut / slang / typo handling ----------
+
+def test_greeting(client):
+    for q in ["hi", "hello", "hey", "hii"]:
+        data = client.post("/api/chat", json={"question": q}).get_json()
+        assert data["answered"] is True
+        assert "help" in data["answer"].lower()
+
+
+def test_shortcut_working_hours(client):
+    data = client.post("/api/chat", json={"question": "hw r ur working hrs?"}).get_json()
+    assert data["answered"] is True
+    assert "9:00 AM" in data["answer"]
+
+
+def test_shortcut_refund(client):
+    data = client.post("/api/chat", json={"question": "how do i get refund plz"}).get_json()
+    assert data["answered"] is True
+    assert "refund" in data["answer"].lower()
+
+
+def test_slang_name_question(client):
+    data = client.post("/api/chat", json={"question": "ur name?"}).get_json()
+    assert data["answered"] is True
+    assert "SmartCare" in data["answer"]
+
+
+def test_slang_are_you_robot(client):
+    data = client.post("/api/chat", json={"question": "r u a robot?"}).get_json()
+    assert data["answered"] is True
+    assert "AI" in data["answer"]
+
+
+def test_thanks_smalltalk(client):
+    data = client.post("/api/chat", json={"question": "thnk u"}).get_json()
+    assert data["answered"] is True
+    assert "welcome" in data["answer"].lower()
+
+
+def test_apology_smalltalk(client):
+    data = client.post("/api/chat", json={"question": "sry"}).get_json()
+    assert data["answered"] is True
+    assert "worries" in data["answer"].lower()
+
+
+def test_typo_refund(client):
+    data = client.post("/api/chat", json={"question": "how to get refud"}).get_json()
+    assert data["answered"] is True
+
+
+def test_typo_cancel(client):
+    data = client.post("/api/chat", json={"question": "how can i cancelation my order"}).get_json()
+    assert data["answered"] is True

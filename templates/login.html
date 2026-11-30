@@ -3,24 +3,29 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="text-center mb-4">Staff Login</h4>
-                {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <div class="login-card">
+            <div class="login-header">
+                🩺 SmartCare
+                <div class="fs-6 fw-normal mt-1" style="opacity:.9">Staff & Admin Portal</div>
+            </div>
+            <div class="login-body">
+                {% if error %}<div class="alert alert-danger">⚠️ {{ error }}</div>{% endif %}
                 <form method="post">
                     <div class="mb-3">
-                        <label class="form-label">Username</label>
-                        <input name="username" class="form-control" required autofocus>
+                        <label class="form-label fw-semibold">👤 Username</label>
+                        <input name="username" class="form-control" required autofocus placeholder="Enter username">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input name="password" type="password" class="form-control" required>
+                        <label class="form-label fw-semibold">🔒 Password</label>
+                        <input name="password" type="password" class="form-control" required placeholder="Enter password">
                     </div>
-                    <button class="btn btn-primary w-100">Login</button>
+                    <button class="btn btn-primary w-100 py-2">🔓 Login</button>
                 </form>
-                <p class="text-muted small text-center mt-3">
-                    Demo: admin/admin123 (admin), staff/staff123 (support staff)
-                </p>
+                <div class="alert alert-info mt-4 mb-0 small">
+                    <strong>Demo accounts</strong><br>
+                    🛡️ Admin: <code>admin / admin123</code><br>
+                    🧑‍💼 Staff: <code>staff / staff123</code>
+                </div>
             </div>
         </div>
     </div>

@@ -15,6 +15,44 @@ FALLBACK_MESSAGE = (
 
 EMPTY_MESSAGE = "Please type a question so I can help you."
 
+# Small-talk / identity patterns -> friendly canned replies.
+# (triggers, reply, allow_prefix) — prefix=True matches "hi there", etc.
+SMALL_TALK = [
+    (["hi", "hello", "hey", "hii", "hiii", "helo", "yo", "sup", "hola"],
+     "Hello! 👋 How can I help you today?", True),
+    (["good morning", "good afternoon", "good evening", "gm"],
+     "Hello! 👋 How can I help you today?", True),
+    (["how are you", "how r u", "how are u", "hru", "how ru", "u ok", "you ok"],
+     "I'm doing great, thanks for asking! 😊 How can I help you today?", True),
+    (["thnk", "thx", "thanks", "thank you", "ty", "thnks", "thank u", "thnk u", "tysm"],
+     "You're welcome! 😊 Is there anything else I can help you with?", True),
+    (["bye", "goodbye", "see you", "good night", "gn"],
+     "Goodbye! 👋 Have a great day. Feel free to come back anytime.", True),
+    (["your name", "whats ur name", "what is your name", "who are you", "ur name", "who r u"],
+     "I'm SmartCare — your AI customer support assistant! 🤖 I can answer questions about our services, orders, refunds, and more.", True),
+    (["are you human", "are u human", "are you a robot", "are u a robot",
+      "are you ai", "are u ai", "are you real", "r u human", "r u ai",
+      "r u a robot", "r u robot", "u a robot", "u robot", "u human"],
+     "I'm an AI assistant, not a human — but I'm here to help! 🙋 If you'd like a real person, just click 'Talk to Human'.", True),
+    # exact-match only (these could prefix a real question)
+    (["sry", "sorry", "my bad", "oops"],
+     "No worries at all! 😊 What can I help you with?", False),
+    (["ok", "okay", "k", "kk", "sure", "cool", "nice", "great", "awesome", "lol"],
+     "👍 Glad to hear it! Anything else I can help you with?", False),
+    (["help", "help me", "i need help", "need help"],
+     "Of course! 😊 Ask me anything — like 'What are your working hours?' or 'How do I get a refund?'", False),
+]
+
+
+def _small_talk_reply(question):
+    """Return a canned reply for greetings/chit-chat, or None."""
+    q = " ".join(question.strip().lower().rstrip(".!?").split())
+    for triggers, reply, allow_prefix in SMALL_TALK:
+        for t in triggers:
+            if q == t or (allow_prefix and q.startswith(t + " ")):
+                return reply
+    return None
+
 
 def get_or_create_conversation(session_id):
     conn = database.get_connection()
@@ -78,6 +116,18 @@ def handle_question(session_id, question):
 
     conv_id = get_or_create_conversation(session_id)
     save_message(conv_id, "customer", question)
+
+    # Handle greetings / small talk / identity questions first
+    small_talk = _small_talk_reply(question)
+    if small_talk:
+        msg_id = save_message(conv_id, "bot", small_talk, answered=True)
+        return {
+            "answer": small_talk,
+            "answered": True,
+            "message_id": msg_id,
+            "related": _related_questions(question),
+            "conversation_id": conv_id,
+        }
 
     faqs = faq_search.search_faqs(question, threshold=config.FAQ_MATCH_THRESHOLD)
     kb = faq_search.search_knowledge_base(question)

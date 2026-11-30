@@ -1,38 +1,43 @@
 {% extends "base.html" %}
 {% block title %}Support Dashboard - SmartCare{% endblock %}
 {% block content %}
-<h2 class="mb-4">Support Dashboard</h2>
-<ul class="nav nav-pills mb-4">
-    <li class="nav-item ms-auto"><a class="nav-link" href="{{ url_for('admin.logout') }}">Logout</a></li>
-</ul>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">🧑‍💼 Support Dashboard</h2>
+    <div>
+        <span class="badge text-bg-warning me-2">🙋 {{ open_items|length }} open</span>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-sm btn-outline-secondary">🚪 Logout</a>
+    </div>
+</div>
 
-<h5>Open Escalations ({{ open_items|length }})</h5>
+<h5 class="fw-bold">📥 Open Escalations ({{ open_items|length }})</h5>
 {% for e in open_items %}
-<div class="card mb-3"><div class="card-body">
-    <p class="mb-1"><strong>Question:</strong> {{ e.question }}</p>
-    <p class="text-muted small mb-2">Session {{ e.session_id[:8] }}… · {{ e.created_at }}</p>
+<div class="card mb-3 border-start border-4 border-warning"><div class="card-body">
+    <p class="mb-1"><strong>❓ Question:</strong> {{ e.question }}</p>
+    <p class="text-muted small mb-3">🔑 Session {{ e.session_id[:8] }}… · 🕐 {{ e.created_at }}</p>
     <form class="d-flex gap-2" onsubmit="return respondEscalation({{ e.id }}, this)">
-        <input name="response" class="form-control" placeholder="Type your response..." required>
-        <button class="btn btn-success">Resolve</button>
+        <input name="response" class="form-control" placeholder="💬 Type your response..." required>
+        <button class="btn btn-success">✅ Resolve</button>
     </form>
 </div></div>
 {% else %}
-<p class="text-muted">No open escalations.</p>
+<div class="alert alert-success">🎉 No open escalations — all caught up!</div>
 {% endfor %}
 
-<h5 class="mt-4">Recently Resolved</h5>
-<table class="table table-sm table-striped">
-    <thead><tr><th>Question</th><th>Response</th><th>Resolved By</th><th>Time</th></tr></thead>
+<h5 class="fw-bold mt-4">✅ Recently Resolved</h5>
+<div class="card"><div class="card-body p-0">
+<table class="table table-sm table-striped mb-0">
+    <thead><tr><th>❓ Question</th><th>💬 Response</th><th>🧑‍💼 Resolved By</th><th>🕐 Time</th></tr></thead>
     <tbody>
     {% for e in resolved_items %}
         <tr><td>{{ e.question[:60] }}{% if e.question|length > 60 %}…{% endif %}</td>
             <td>{{ e.staff_response[:60] }}{% if e.staff_response|length > 60 %}…{% endif %}</td>
             <td>{{ e.resolved_by }}</td><td>{{ e.resolved_at }}</td></tr>
     {% else %}
-        <tr><td colspan="4" class="text-muted">None yet.</td></tr>
+        <tr><td colspan="4" class="text-center text-muted py-3">None yet.</td></tr>
     {% endfor %}
     </tbody>
 </table>
+</div></div>
 {% endblock %}
 {% block scripts %}
 <script>

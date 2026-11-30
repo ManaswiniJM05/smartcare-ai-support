@@ -2,11 +2,12 @@
 {% block title %}Unanswered - SmartCare{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Unanswered Questions</h3>
-    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+    <h3 class="fw-bold mb-0">❓ Unanswered Questions</h3>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary">⬅️ Back</a>
 </div>
-<table class="table table-striped">
-    <thead><tr><th>Customer Question</th><th>Bot Response</th><th>Session</th><th>Time</th></tr></thead>
+<div class="card"><div class="card-body p-0">
+<table class="table table-striped mb-0">
+    <thead><tr><th>🙋 Customer Question</th><th>🤖 Bot Response</th><th>🔑 Session</th><th>🕐 Time</th></tr></thead>
     <tbody>
     {% for i in items %}
         <tr>
@@ -16,8 +17,9 @@
             <td>{{ i.created_at }}</td>
         </tr>
     {% else %}
-        <tr><td colspan="4" class="text-muted">No unanswered questions.</td></tr>
+        <tr><td colspan="4" class="text-center text-muted py-4">🎉 No unanswered questions — great job!</td></tr>
     {% endfor %}
     </tbody>
 </table>
+</div></div>
 {% endblock %}

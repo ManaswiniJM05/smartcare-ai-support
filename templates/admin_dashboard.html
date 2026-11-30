@@ -1,33 +1,47 @@
 {% extends "base.html" %}
 {% block title %}Admin Dashboard - SmartCare{% endblock %}
 {% block content %}
-<h2 class="mb-4">Admin Dashboard</h2>
-<div class="row g-3 mb-4">
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4>{{ stats.total_questions }}</h4><small class="text-muted">Questions</small></div></div>
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4 class="text-success">{{ stats.answered }}</h4><small class="text-muted">Answered</small></div></div>
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4 class="text-danger">{{ stats.unanswered }}</h4><small class="text-muted">Unanswered</small></div></div>
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4>{{ stats.faqs }}</h4><small class="text-muted">FAQs</small></div></div>
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4 class="text-warning">{{ stats.open_escalations }}</h4><small class="text-muted">Open Escalations</small></div></div>
-    <div class="col-md-2 col-4"><div class="card text-center p-3"><h4>{{ stats.feedback_count }}</h4><small class="text-muted">Feedback</small></div></div>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">📊 Admin Dashboard</h2>
+    <span class="badge text-bg-primary fs-6">🛡️ Administrator</span>
 </div>
 
-<ul class="nav nav-pills mb-4">
-    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.faqs') }}">Manage FAQs</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.knowledge') }}">Knowledge Base</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.unanswered') }}">Unanswered</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.feedback') }}">Feedback</a></li>
-    <li class="nav-item ms-auto"><a class="nav-link" href="{{ url_for('admin.logout') }}">Logout</a></li>
-</ul>
+<div class="row g-3 mb-4">
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+        <div class="stat-icon">💬</div><h4>{{ stats.total_questions }}</h4><small>Questions</small></div></div>
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#10b981,#34d399)">
+        <div class="stat-icon">✅</div><h4>{{ stats.answered }}</h4><small>Answered</small></div></div>
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#ef4444,#f87171)">
+        <div class="stat-icon">❓</div><h4>{{ stats.unanswered }}</h4><small>Unanswered</small></div></div>
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">
+        <div class="stat-icon">📚</div><h4>{{ stats.faqs }}</h4><small>FAQs</small></div></div>
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">
+        <div class="stat-icon">🙋</div><h4>{{ stats.open_escalations }}</h4><small>Escalations</small></div></div>
+    <div class="col-md-2 col-4"><div class="card stat-card p-3" style="background:linear-gradient(135deg,#ec4899,#f472b6)">
+        <div class="stat-icon">⭐</div><h4>{{ stats.feedback_count }}</h4><small>Feedback</small></div></div>
+</div>
 
-<h5>Recent Customer Questions</h5>
-<table class="table table-sm table-striped">
-    <thead><tr><th>Question</th><th>Session</th><th>Time</th></tr></thead>
-    <tbody>
-    {% for r in recent %}
-        <tr><td>{{ r.content }}</td><td class="text-muted small">{{ r.session_id[:8] }}…</td><td>{{ r.created_at }}</td></tr>
-    {% else %}
-        <tr><td colspan="3" class="text-muted">No questions yet.</td></tr>
-    {% endfor %}
-    </tbody>
-</table>
+<div class="card mb-4"><div class="card-body">
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('admin.faqs') }}" class="btn btn-primary">📚 Manage FAQs</a>
+        <a href="{{ url_for('admin.knowledge') }}" class="btn btn-outline-primary">🏢 Knowledge Base</a>
+        <a href="{{ url_for('admin.unanswered') }}" class="btn btn-outline-danger">❓ Unanswered</a>
+        <a href="{{ url_for('admin.feedback') }}" class="btn btn-outline-success">⭐ Feedback</a>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-outline-secondary ms-auto">🚪 Logout</a>
+    </div>
+</div></div>
+
+<div class="card"><div class="card-body">
+    <h5 class="fw-bold">🕐 Recent Customer Questions</h5>
+    <table class="table table-sm table-striped mt-2">
+        <thead><tr><th>❓ Question</th><th>🔑 Session</th><th>🕐 Time</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+            <tr><td>{{ r.content }}</td><td class="text-muted small">{{ r.session_id[:8] }}…</td><td>{{ r.created_at }}</td></tr>
+        {% else %}
+            <tr><td colspan="3" class="text-muted">No questions yet. 🎉</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
 {% endblock %}

@@ -3,27 +3,39 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8 col-lg-7">
-        <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center bg-white">
-                <strong>Support Chat</strong>
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center bg-white py-3">
                 <div>
-                    <button id="escalateBtn" class="btn btn-sm btn-outline-warning">Talk to Human</button>
-                    <button id="newChatBtn" class="btn btn-sm btn-outline-secondary">New Chat</button>
+                    <span style="font-size:1.3rem">🤖</span>
+                    <strong class="ms-1">Support Assistant</strong>
+                    <span class="badge text-bg-success ms-2">● Online</span>
+                </div>
+                <div>
+                    <button id="escalateBtn" class="btn btn-sm btn-outline-warning">🙋 Talk to Human</button>
+                    <button id="newChatBtn" class="btn btn-sm btn-outline-secondary">🔄 New Chat</button>
                 </div>
             </div>
-            <div id="chatBox" class="chat-box card-body">
+            <div id="chatBox" class="chat-box">
+                <div class="msg msg-bot">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">Hi there! 👋 I'm SmartCare assistant. Ask me anything about our services, orders, refunds, or policies.</div>
+                </div>
                 {% for msg in history %}
-                <div class="msg {{ 'msg-user' if msg.role == 'customer' else 'msg-bot' }}">
+                <div class="msg {{ 'msg-user' if msg.role == 'customer' else ('msg-staff' if msg.role == 'staff' else 'msg-bot') }}">
+                    <div class="avatar">{{ '👤' if msg.role == 'customer' else ('🧑‍💼' if msg.role == 'staff' else '🤖') }}</div>
                     <div class="bubble">{{ msg.content }}</div>
                 </div>
                 {% endfor %}
-                <div id="typing" class="msg msg-bot d-none"><div class="bubble">…</div></div>
+                <div id="typing" class="msg msg-bot d-none">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble"><span class="typing-dots">●●●</span></div>
+                </div>
             </div>
             <div class="card-footer bg-white">
                 <div id="relatedBox" class="mb-2"></div>
                 <form id="chatForm" class="d-flex gap-2">
-                    <input id="questionInput" class="form-control" placeholder="Type your question..." autocomplete="off" maxlength="2000">
-                    <button type="submit" class="btn btn-primary">Send</button>
+                    <input id="questionInput" class="form-control" placeholder="💬 Type your question..." autocomplete="off" maxlength="2000">
+                    <button type="submit" class="btn btn-primary">Send ➤</button>
                 </form>
             </div>
         </div>
